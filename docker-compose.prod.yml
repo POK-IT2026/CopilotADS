@@ -1,0 +1,13 @@
+# PlayOut Kids · Media Suite · Override PROD
+# Se usa con: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+# El base (docker-compose.yml) es upstream de Raúl · no lo modificamos.
+# Este override cambia el puerto host a 3006 para separarlo del sandbox (3005).
+
+services:
+  app:
+    container_name: campaign-copilot-prod
+    ports:
+      # host:container · prod escucha en 3006 · container sigue exponiendo 3000
+      - "127.0.0.1:3006:3000"
+    # Restart agresivo en prod para máxima disponibilidad
+    restart: unless-stopped
