@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import { Sora } from "next/font/google";
 import { Suspense } from "react";
 import "./globals.css";
 import Sidebar from "@/components/Sidebar";
@@ -7,16 +7,21 @@ import Header from "@/components/Header";
 import { MobileNavProvider } from "@/components/MobileNav";
 import { getMetaAccounts } from "@/lib/env";
 
-const spaceGrotesk = Space_Grotesk({
+/**
+ * PlayOut Kids · Media Suite · Font Sora (Fibrand brand)
+ * 2026-07-27 · Reemplaza Space Grotesk para consistencia con ERP/CRM.
+ * Pesos 400-900 · display swap para no bloquear first paint.
+ */
+const sora = Sora({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-sora",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Campaign Copilot v2",
-  description: "Dashboard de Meta Ads con SQLite local",
+  title: "Media Suite · PlayOut Kids",
+  description: "Copiloto de campañas Meta Ads + Google Ads · PlayOut Kids ERP",
 };
 
 export default function RootLayout({
@@ -26,7 +31,7 @@ export default function RootLayout({
 
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className={`${spaceGrotesk.variable} bg-page text-ink antialiased`}>
+      <body className={`${sora.variable} bg-page text-ink antialiased`}>
         <MobileNavProvider>
           <div className="flex min-h-screen">
             <Suspense>
