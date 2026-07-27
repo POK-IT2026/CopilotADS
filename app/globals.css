@@ -42,9 +42,10 @@ body {
 }
 
 /* Titulares Sora peso alto + tracking negativo (patrón ERP/CRM) */
+/* Sora max weight = 800 · h1 usa 800 con tracking más agresivo */
 h1, h2, h3 {
   font-family: 'Sora', system-ui, sans-serif;
   letter-spacing: -0.02em;
   font-weight: 800;
 }
-h1 { letter-spacing: -0.03em; font-weight: 900; }
+h1 { letter-spacing: -0.03em; }

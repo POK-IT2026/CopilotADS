@@ -14,7 +14,9 @@ import { getMetaAccounts } from "@/lib/env";
  */
 const sora = Sora({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  // Sora max weight = 800 en Google Fonts (no tiene 900).
+  // El CSS h1 { font-weight: 900 } cae naturalmente a 800.
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sora",
   display: "swap",
 });
