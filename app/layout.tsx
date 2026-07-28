@@ -24,6 +24,12 @@ const sora = Sora({
 export const metadata: Metadata = {
   title: "Media Suite · PlayOut Kids",
   description: "Copiloto de campañas Meta Ads + Google Ads · PlayOut Kids ERP",
+  // Favicon homologado con ERP + Suite Selector · sonrisa amarilla del logo original sobre royal deep
+  // Next.js 13+ App Router también detecta auto app/favicon.ico como fallback
+  icons: {
+    icon: "/media/favicon.ico",
+    shortcut: "/media/favicon.ico",
+  },
 };
 
 export default function RootLayout({
