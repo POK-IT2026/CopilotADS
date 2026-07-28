@@ -1,8 +1,9 @@
 "use client";
 
 import { type FormEvent, useEffect, useState } from "react";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { MobileNavToggle } from "./MobileNav";
+import { apiFetch } from "@/lib/api-fetch";
 
 function iso(d: Date): string {
   const year = d.getFullYear();
@@ -70,6 +71,7 @@ function withParams(
 
 export default function Header({ metaAccounts }: { metaAccounts: string[] }) {
   const pathname = usePathname();
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [syncing, setSyncing] = useState(false);
   const [message, setMessage] = useState<{ text: string; error: boolean } | null>(null);
@@ -87,7 +89,10 @@ export default function Header({ metaAccounts }: { metaAccounts: string[] }) {
   }, [dateFrom, dateTo]);
 
   function go(patch: Record<string, string | undefined>) {
-    window.location.assign(withParams(pathname, searchParams, patch));
+    // router.push respeta basePath /media automáticamente · a diferencia de
+    // window.location.assign que hace navegación raw sin prefijo · si usáramos
+    // window.location, nginx no matchea /media/ y el ERP redirige al Suite Selector.
+    router.push(withParams(pathname, searchParams, patch));
   }
 
   function normalizedRange(from = draftFrom, to = draftTo) {
@@ -120,7 +125,9 @@ export default function Header({ metaAccounts }: { metaAccounts: string[] }) {
     setSyncing(true);
     setMessage(null);
     try {
-      const res = await fetch("/api/meta-ads/sync", {
+      // apiFetch prepende basePath /media automáticamente · sin él el request
+      // va a erp.playoutkids.com/api/... que responde HTML del ERP → JSON.parse falla.
+      const res = await apiFetch("/api/meta-ads/sync", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ accountId: id, ...range, includePrevious: true }),
