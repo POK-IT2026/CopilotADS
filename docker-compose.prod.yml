@@ -6,8 +6,10 @@
 services:
   app:
     container_name: campaign-copilot-prod
-    ports:
-      # host:container · prod escucha en 3006 · container sigue exponiendo 3000
+    # !reset es sintaxis Compose 2.24+ · reemplaza el array de ports del base
+    # (que trae "3000:3000") en vez de agregarlo. Sin esto choca con sandbox
+    # que también intentaría bindear puerto 3000 del host.
+    ports: !reset
       - "127.0.0.1:3006:3000"
     # Restart agresivo en prod para máxima disponibilidad
     restart: unless-stopped

@@ -1,14 +1,16 @@
 # PlayOut Kids · Media Suite · Override SANDBOX
 # Se usa con: docker compose -f docker-compose.yml -f docker-compose.sandbox.yml up -d
 # El base (docker-compose.yml) es upstream de Raúl · no lo modificamos.
-# Este override cambia el puerto host a 3005 para no chocar con el ERP (que corre php-fpm en otros puertos)
+# Este override cambia el puerto host a 3005 para no chocar con el ERP
 # ni con el prod de Media Suite (que usará 3006).
 
 services:
   app:
     container_name: campaign-copilot-sandbox
-    ports:
-      # host:container · sandbox escucha en 3005 · container sigue exponiendo 3000
+    # !reset es sintaxis Compose 2.24+ · reemplaza el array de ports del base
+    # (que trae "3000:3000") en vez de agregarlo. Sin esto ambos containers
+    # intentan bindear el puerto 3000 del host y el segundo falla.
+    ports: !reset
       - "127.0.0.1:3005:3000"
     # Restart menos agresivo en sandbox para no ocultar bugs
     restart: on-failure:3
