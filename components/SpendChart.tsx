@@ -11,8 +11,8 @@ export interface ChartPoint {
 }
 
 const W = 720;
-const H = 230;
-const PAD = { left: 58, right: 14, top: 14, bottom: 30 };
+const H = 180;
+const PAD = { left: 58, right: 14, top: 12, bottom: 26 };
 
 // Paleta Fibrand 100% · reemplaza el naranja anterior por royal deep + gradient
 const CLR = {
